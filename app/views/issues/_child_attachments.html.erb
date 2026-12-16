@@ -7,7 +7,7 @@
       <div class="attachment">
         <% if attachment.thumbnailable? %>
           <div class="thumbnail">
-            <%= image_tag(url_for(controller: 'attachments', action: 'thumbnail', id: attachment, only_path: true)) %>
+            <%= image_tag(url_for(controller: 'attachments', action: 'thumbnail', id: attachment, only_path: true), loading: 'lazy') %>
           </div>
         <% end %>
         <div class="attachment-info">

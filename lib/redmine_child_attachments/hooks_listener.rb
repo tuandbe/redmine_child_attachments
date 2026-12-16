@@ -12,7 +12,10 @@ module RedmineChildAttachments
       return unless issue.children.any?
 
       # Get attachments from descendants, excluding the current issue's own attachments.
-      child_attachments = issue.all_attachments.reject { |a| a.container_id == issue.id }
+      # Preload what each row renders (author, link_to_issue): a parent can list 1000+ attachments.
+      child_attachments = issue.all_attachments.
+        preload(:author, container: [:project, :tracker, :status, :priority]).
+        reject { |a| a.container_id == issue.id }
 
       return if child_attachments.blank?
 
