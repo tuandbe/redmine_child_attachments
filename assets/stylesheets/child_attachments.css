@@ -11,6 +11,9 @@
 #child-attachments-section .thumbnail {
   margin-right: 15px;
   flex-shrink: 0;
+  /* Reserve the image box (100px + border) so lazy loading does not shift the page. */
+  min-width: 102px;
+  min-height: 102px;
 }
 
 #child-attachments-section .thumbnail img {

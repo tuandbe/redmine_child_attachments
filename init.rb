@@ -4,7 +4,7 @@ Redmine::Plugin.register :redmine_child_attachments do
   name 'Redmine Child Attachments'
   author 'tuandbe'
   description 'This plugin displays attachments from child issues in the parent issue and allows embedding them.'
-  version '1.0.0'
+  version '1.0.1'
   url 'https://github.com/tuandbe/redmine_child_attachments'
   author_url 'https://github.com/tuannde'
   requires_redmine version_or_higher: '5.0.0'
